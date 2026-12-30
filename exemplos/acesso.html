@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acesso · Exemplo Vono</title>
+<link rel="stylesheet" href="../ui/vono.css">
+<link rel="stylesheet" href="layout.css">
+</head>
+<body class="vn">
+<main class="vn-stack">
+  <div class="vn-row vn-between"><a href="../index.html#telas">← Biblioteca</a><span class="vn-muted">Exemplo · Acesso</span></div>
+<section class="vn-card vn-stack narrow">
+  <h1>Entrar no portal</h1>
+  <p class="vn-muted">Demonstração local com identidade fictícia. Use o código 123456.</p>
+  <form class="vn-stack">
+    <label class="vn-field">Perfil<input class="vn-input" value="Ana · Equipe de suporte" readonly></label>
+    <label class="vn-field">Código de exemplo<input class="vn-input" id="code" inputmode="numeric" maxlength="6" autocomplete="off" required aria-describedby="result"></label>
+    <button class="vn-btn">Entrar</button>
+    <p id="result" role="status"></p>
+  </form>
+</section>
+<script>
+const code = document.querySelector('#code')
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  if (code.value === '123456') location.href = 'painel.html'
+  else {
+    code.setAttribute('aria-invalid','true')
+    const result = document.querySelector('#result')
+    result.className = 'vn-alert vn-error'
+    result.textContent = 'Código inválido. Digite 123456.'
+    code.focus()
+  }
+}
+</script>
+</main>
+</body></html>

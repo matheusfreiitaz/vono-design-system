@@ -1,0 +1,53 @@
+/* Personalize em outra folha, carregada depois de vono.css. */
+:root {
+  --vn-blue: #005799;
+  --vn-orange: #f6921e;
+  --vn-primary: var(--vn-blue);
+  --vn-hover: #00467c;
+  --vn-accent: var(--vn-orange);
+  --vn-canvas: #f5f8fb;
+  --vn-surface: #ffffff;
+  --vn-ink: #102c49;
+  --vn-muted: #526984;
+  --vn-border: #d8e4ef;
+  --vn-control: #738ba3;
+  --vn-tint: #e9f4ff;
+  --vn-good: #00694c;
+  --vn-good-bg: #dcf7ed;
+  --vn-warn: #874300;
+  --vn-warn-bg: #fff2df;
+  --vn-danger: #b42318;
+  --vn-danger-bg: #fff0ed;
+  --vn-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --vn-space-1: 4px;
+  --vn-space-2: 8px;
+  --vn-space-3: 12px;
+  --vn-space-4: 16px;
+  --vn-space-5: 24px;
+  --vn-space-6: 32px;
+  --vn-space-7: 48px;
+  --vn-radius-sm: 8px;
+  --vn-radius: 12px;
+  --vn-radius-lg: 20px;
+  --vn-shadow: 0 6px 20px rgb(15 57 98 / 6%);
+  --vn-speed: 160ms;
+}
+
+[data-vn-theme="night"] {
+  color-scheme: dark;
+  --vn-primary: #98d4ff;
+  --vn-hover: #bde3ff;
+  --vn-canvas: #091827;
+  --vn-surface: #10273c;
+  --vn-ink: #edf5ff;
+  --vn-muted: #b3c9df;
+  --vn-border: #304962;
+  --vn-control: #829eb9;
+  --vn-tint: #193951;
+  --vn-good: #91f3ca;
+  --vn-good-bg: #103d39;
+  --vn-warn: #ffcf91;
+  --vn-warn-bg: #49301b;
+  --vn-danger: #ffb2aa;
+  --vn-danger-bg: #522929;
+}

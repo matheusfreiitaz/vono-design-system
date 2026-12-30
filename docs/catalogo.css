@@ -1,0 +1,70 @@
+body { margin: 0 }
+.wrap { width: min(1152px,92%); margin: auto }
+.skip { position: fixed; top: -100px; background: var(--vn-surface); padding: 12px; z-index: 2 }
+.skip:focus { top: 8px }
+header { border-bottom: 1px solid var(--vn-border); background: var(--vn-surface) }
+header .wrap { min-height: 80px; padding: 14px 0 }
+header a, .screen { text-decoration: none }
+.brand { font-size: 22px; font-weight: 750; letter-spacing: -.04em; gap: 8px; color: var(--vn-ink) }
+.brand span { font-weight: 400; color: var(--vn-muted) }
+nav.vn-row { gap: 28px; font-size: 15px; font-weight: 600 }
+nav a { color: var(--vn-muted) }
+nav a:hover { text-decoration: underline }
+.hero {
+  margin: 32px 0 0;
+  padding: clamp(28px,4vw,56px);
+  color: white;
+  border-radius: 26px;
+  background: linear-gradient(90deg,#003866 4%,#004377ee 35%,transparent 80%),url(ondas.svg) right center/auto 100% no-repeat,linear-gradient(115deg,#003c72,#006cac);
+}
+.eyebrow { display: flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .12em }
+.eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #ffab40 }
+.hero h1 { font-size: clamp(36px,5vw,66px); line-height: 1.06; letter-spacing: -.055em; margin: 24px 0 14px }
+.hero h1 span { color: #ffa735 }
+.hero p { font-size: 18px; max-width: 465px; color: #e4f4ff }
+.hero .vn-row { margin-top: 28px; gap: 24px }
+.hero .vn-btn { background: white; color: #004b85; gap: 14px }
+.hero a.vn-btn:hover { background: #e4f4ff }
+.hero a:focus-visible { outline-color: white }
+.source { color: white; text-decoration: none; font-weight: 600; font-size: 15px }
+section[id] { margin-top: 42px; scroll-margin-top: 20px }
+section[id] > :first-child { margin-bottom: 20px }
+h2 small { color: var(--vn-primary); background: var(--vn-tint); font: 600 14px monospace; padding: 6px 9px; margin-right: 7px; border-radius: 8px; vertical-align: middle }
+#colors { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; margin-bottom: 18px }
+.swatch { min-width: 0; border: 1px solid var(--vn-border); background: var(--vn-surface); border-radius: 16px; overflow: hidden; text-align: left; padding: 0; cursor: pointer; box-shadow: var(--vn-shadow) }
+.swatch b { display: block; height: 84px; border-bottom: 1px solid var(--vn-border) }
+.swatch strong,.swatch code { display: block; padding: 11px 14px 0; font-size: 14px }
+.swatch code { padding: 2px 14px 13px; color: var(--vn-muted); font-size: 13px }
+.swatch:hover,.screen:hover { border-color: var(--vn-primary) }
+details.vn-card { padding: 15px 20px }
+summary { color: var(--vn-primary); font-weight: 600; cursor: pointer }
+details .vn-grid { padding: 24px 0 10px }
+#spacing div { display: flex; gap: 12px; font-size: 13px; align-items: center }
+#spacing i { height: 7px; background: var(--vn-primary) }
+.sample { padding: 15px; border: 1px solid var(--vn-control); border-radius: 8px }
+.sample:nth-child(2) { border-radius: 12px }
+.sample:last-child { border-radius: 20px }
+#kit { grid-template-columns: repeat(3,minmax(0,1fr)) }
+article { display: flex; flex-direction: column; gap: 16px }
+.demo { flex: 1; align-content: center }
+article .copy { align-self: start; font-size: 14px; padding: 6px 0; min-height: 44px; cursor: pointer; color: var(--vn-primary); border: none; background: transparent; font-weight: 600 }
+.screen { display: grid; gap: 6px; padding: 24px; background: var(--vn-surface); border: 1px solid var(--vn-border); border-radius: 18px }
+.screen strong { font-size: 20px }
+.screen span, footer { color: var(--vn-muted); font-size: 14px }
+footer { margin: 56px 0 24px }
+#toast:not(:empty) { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--vn-ink); color: var(--vn-surface); padding: 12px 18px; border-radius: 14px }
+@media(max-width:900px) {
+  #colors { grid-template-columns: repeat(3,1fr) }
+  #kit { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  nav.vn-row { order: 3; width: 100%; justify-content: center; gap: 16px; font-size: 14px }
+  .hero { background-position: center,left center,center }
+}
+@media(max-width:600px) {
+  #colors { grid-template-columns: repeat(2,1fr) }
+  #kit { grid-template-columns: 1fr }
+  .brand span { display: none }
+  .hero { background-image: linear-gradient(110deg,#003866,#003866b5),url(ondas.svg),linear-gradient(#005799,#006cac) }
+  .eyebrow { font-size: 10px; letter-spacing: .05em }
+  .hero .vn-row { gap: 16px }
+  .hero p { font-size: 16px }
+}

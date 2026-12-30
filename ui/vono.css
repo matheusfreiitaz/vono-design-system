@@ -1,0 +1,86 @@
+@import url("./tokens.css");
+
+/* Base restrita ao contêiner da biblioteca. */
+.vn {
+  font: 1rem/1.55 var(--vn-font);
+  color: var(--vn-ink);
+  background: var(--vn-canvas);
+  overflow-wrap: anywhere;
+}
+.vn *, .vn *::before, .vn *::after { box-sizing: border-box }
+.vn :where(h1,h2,h3,p) { margin: 0 }
+.vn :where(h1,h2,h3) { line-height: 1.2; letter-spacing: -.028em }
+.vn :where(h1) { font-size: clamp(1.8rem,4vw,2.7rem) }
+.vn :where(h2) { font-size: 1.4rem }
+.vn :where(h3) { font-size: 1.05rem }
+.vn :where(a) { color: var(--vn-primary); text-underline-offset: 3px }
+.vn :where(button,input,select,textarea) { font: inherit; color: inherit }
+.vn :focus-visible { outline: 3px solid var(--vn-primary); outline-offset: 3px }
+.vn-muted { color: var(--vn-muted); font-size: .9rem }
+.vn-stack, .vn-grid { display: grid; gap: var(--vn-space-4); min-width: 0 }
+.vn-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)) }
+.vn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vn-space-3) }
+.vn-between { justify-content: space-between }
+.vn-card {
+  padding: var(--vn-space-5);
+  background: var(--vn-surface);
+  border: 1px solid var(--vn-border);
+  border-radius: var(--vn-radius-lg);
+  box-shadow: var(--vn-shadow);
+  min-width: 0;
+}
+.vn-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--vn-space-2);
+  padding: 10px 18px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--vn-radius);
+  font-weight: 600;
+  font-size: .9375rem;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--vn-primary);
+  color: var(--vn-surface);
+  transition: background-color var(--vn-speed), transform var(--vn-speed);
+}
+.vn-btn:hover:enabled, a.vn-btn:hover { background: var(--vn-hover) }
+.vn-btn:active:enabled { transform: translateY(1px) }
+.vn-btn.vn-outline { color: var(--vn-primary); background: transparent; border-color: var(--vn-control) }
+.vn-btn.vn-outline:hover:enabled, a.vn-btn.vn-outline:hover { background: var(--vn-tint) }
+.vn-btn:disabled { cursor: not-allowed; opacity: .53 }
+.vn-field { display: grid; gap: 6px; font-size: .9375rem; font-weight: 600 }
+.vn-input {
+  background: var(--vn-surface);
+  border: 1px solid var(--vn-control);
+  border-radius: var(--vn-radius);
+  padding: 11px 13px;
+  font-size: 1rem;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+}
+.vn-input::placeholder { color: var(--vn-muted); opacity: 1 }
+.vn-input[aria-invalid=true] { border-color: var(--vn-danger) }
+.vn-badge, .vn-alert { background: var(--vn-tint); color: var(--vn-primary) }
+.vn-badge { display: inline-flex; font-size: .8rem; font-weight: 600; padding: 4px 11px; border-radius: 100px }
+.vn-alert { padding: 14px 16px; border-radius: var(--vn-radius); font-size: .94rem }
+.vn-good { background: var(--vn-good-bg); color: var(--vn-good) }
+.vn-warn { background: var(--vn-warn-bg); color: var(--vn-warn) }
+.vn-error { background: var(--vn-danger-bg); color: var(--vn-danger) }
+.vn-progress { width: 100%; height: 10px; accent-color: var(--vn-primary) }
+.vn-bubble { padding: 13px 17px; background: var(--vn-tint); border-radius: 18px 18px 18px 4px; max-width: 85%; justify-self: start }
+.vn-bubble.vn-self { background: var(--vn-primary); color: var(--vn-surface); border-radius: 18px 18px 4px; justify-self: end }
+.vn-loader { display: inline-flex; align-items: center; gap: 5px; color: var(--vn-primary) }
+.vn-loader i { width: 8px; height: 8px; background: currentColor; border-radius: 50%; animation: vn-pulse 1.4s ease-in-out infinite }
+.vn-loader i:nth-child(2) { animation-delay: -.16s }
+.vn-loader i:first-child { animation-delay: -.32s }
+@keyframes vn-pulse { 0%,100% { transform: scale(.7); opacity: .55 } 50% { transform: scale(1); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .vn-loader i { animation: none }
+  .vn-btn { transition: none }
+}
+@media (max-width: 480px) { .vn-card { padding: var(--vn-space-4) } }

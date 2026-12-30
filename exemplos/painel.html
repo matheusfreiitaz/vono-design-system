@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · Exemplo Vono</title>
+<link rel="stylesheet" href="../ui/vono.css">
+<link rel="stylesheet" href="layout.css">
+</head>
+<body class="vn">
+<main class="vn-stack">
+  <div class="vn-row vn-between"><a href="../index.html#telas">← Biblioteca</a><span class="vn-muted">Exemplo · Painel</span></div>
+<div class="vn-row vn-between"><h1>Minha aprendizagem</h1><a class="vn-btn" href="chat.html">Falar com o suporte</a></div>
+<div class="vn-grid">
+  <article class="vn-card"><p class="vn-muted">Matriculados</p><h2>3 cursos</h2></article>
+  <article class="vn-card"><p class="vn-muted">Concluídos</p><h2>1 de 3</h2></article>
+  <article class="vn-card"><p class="vn-muted">Horas de estudo</p><h2>6h 20min</h2></article>
+</div>
+<label class="vn-field">Mostrar cursos<select class="vn-input"><option>Todos</option><option>Em andamento</option><option>Concluído</option></select></label>
+<div class="vn-grid" id="courses">
+  <article class="vn-card vn-stack"><h3>Atendimento humanizado</h3><div><span class="vn-badge ">Em andamento</span></div><label>75% das aulas<progress class="vn-progress" value="75" max="100"></progress></label></article>
+  <article class="vn-card vn-stack"><h3>Qualidade de serviço</h3><div><span class="vn-badge ">Em andamento</span></div><label>30% das aulas<progress class="vn-progress" value="30" max="100"></progress></label></article>
+  <article class="vn-card vn-stack"><h3>Comunicação escrita</h3><div><span class="vn-badge vn-good">Concluído</span></div><label>100% das aulas<progress class="vn-progress" value="100" max="100"></progress></label></article>
+</div>
+<script>
+document.querySelector('select').onchange = event => {
+  for (const card of document.querySelectorAll('#courses article')) {
+    const show = !event.target.selectedIndex || card.querySelector('span').textContent === event.target.value
+    card.style.display = show ? '' : 'none'
+  }
+}
+</script>
+</main>
+</body></html>

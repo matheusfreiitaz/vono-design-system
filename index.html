@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vono Design System · Biblioteca de interfaces</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="ui/vono.css">
+<link rel="stylesheet" href="docs/catalogo.css">
+<script defer src="docs/catalogo.js"></script>
+</head>
+<body class="vn">
+<a class="skip" href="#inicio">Pular para o conteúdo</a>
+<header><div class="wrap vn-row vn-between">
+  <a href="#inicio" class="brand vn-row"><img src="mark.svg" width="38" height="38" alt="">Vono <span>Design System</span></a>
+  <nav class="vn-row"><a href="#fundamentos">Fundamentos</a><a href="#componentes">Componentes</a><a href="#telas">Telas</a></nav>
+  <button class="vn-btn vn-outline" id="theme" aria-pressed="false">Modo escuro</button>
+</div></header>
+<main class="wrap" id="inicio">
+  <section class="hero">
+    <div class="eyebrow"><i></i> BIBLIOTECA DE INTERFACES &nbsp; / &nbsp; V1.0</div>
+    <h1>Vono Design System<span>.</span></h1>
+    <p>Uma base visual para criar portais, painéis e experiências de atendimento.</p>
+    <div class="vn-row"><a class="vn-btn" href="#telas">Explorar telas <span aria-hidden="true">↓</span></a><a href="https://github.com/matheusfreiitaz/vono-design-system" class="source">Ver no GitHub ↗</a></div>
+  </section>
+  <section id="fundamentos">
+    <div class="vn-row vn-between"><h2><small>01</small> Cores essenciais</h2><p class="vn-muted">Selecione uma cor para copiar o hexadecimal.</p></div>
+    <div id="colors"></div>
+    <details class="vn-card"><summary>Tipografia, espaço e forma</summary>
+      <div class="vn-grid">
+        <div><h1>Visão geral</h1><h2>Atendimentos</h2><p>Texto de leitura · 16 px</p><span class="vn-muted">Informação auxiliar · 14,4 px</span></div>
+        <div id="spacing"></div>
+        <div class="vn-row"><div class="sample">8 px</div><div class="sample">12 px</div><div class="sample">20 px</div></div>
+      </div>
+    </details>
+  </section>
+  <section id="componentes">
+    <div class="vn-row vn-between"><h2><small>02</small> Componentes</h2><p class="vn-muted">Experimente os controles e copie o HTML.</p></div>
+    <div class="vn-grid" id="kit">
+      <article class="vn-card"><h3>Ações</h3><div class="demo vn-row"><button class="vn-btn" type="button">Salvar</button><button class="vn-btn vn-outline" type="button">Cancelar</button><button class="vn-btn" disabled>Bloqueado</button></div></article>
+      <article class="vn-card"><h3>Formulário</h3><div class="demo vn-stack"><label class="vn-field">Nome do projeto<input class="vn-input" placeholder="Ex. Portal de cursos"></label></div></article>
+      <article class="vn-card"><h3>Estados</h3><div class="demo vn-row"><span class="vn-badge vn-good">Concluído</span><span class="vn-badge vn-warn">Pendente</span><span class="vn-badge vn-error">Erro</span><span class="vn-badge">Em análise</span></div></article>
+      <article class="vn-card"><h3>Mensagens</h3><div class="demo vn-stack"><p class="vn-bubble vn-self">Onde estão os cursos?</p><p class="vn-bubble">Em Minha aprendizagem.</p></div></article>
+      <article class="vn-card"><h3>Progresso</h3><div class="demo vn-stack"><label>Curso de atendimento · 75%<progress class="vn-progress" max="100" value="75">75%</progress></label><div class="vn-row"><span class="vn-loader" aria-hidden="true"><i></i><i></i><i></i></span><span role="status">Salvando…</span></div></div></article>
+      <article class="vn-card"><h3>Avisos</h3><div class="demo vn-stack"><p class="vn-alert vn-good">Alterações salvas.</p><p class="vn-alert vn-warn">Revise o prazo de entrega.</p></div></article>
+    </div>
+  </section>
+  <section id="telas">
+    <h2><small>03</small> Telas de referência</h2>
+    <div class="vn-grid">
+      <a class="screen" href="exemplos/acesso.html"><strong>Acesso ↗</strong><span>Campos, validação e mensagens</span></a>
+      <a class="screen" href="exemplos/painel.html"><strong>Painel ↗</strong><span>Indicadores e filtros de cursos</span></a>
+      <a class="screen" href="exemplos/chat.html"><strong>Atendimento ↗</strong><span>Conversa e ações rápidas</span></a>
+    </div>
+  </section>
+  <footer class="vn-row vn-between"><span>Vono Design System · 1.0.0</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+</main>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atendimento · Exemplo Vono</title>
+<link rel="stylesheet" href="../ui/vono.css">
+<link rel="stylesheet" href="layout.css">
+</head>
+<body class="vn">
+<main class="vn-stack">
+  <div class="vn-row vn-between"><a href="../index.html#telas">← Biblioteca</a><span class="vn-muted">Exemplo · Atendimento</span></div>
+<section class="vn-card vn-stack">
+  <div class="vn-row vn-between"><h1>Atendimento</h1><span class="vn-badge">Simulação local</span></div>
+  <div role="log" aria-label="Mensagens" class="vn-stack" id="messages">
+    <p class="vn-bubble">Olá, Ana! Posso ajudar com cursos e certificados.</p>
+  </div>
+  <div class="vn-row">
+    <button class="vn-btn vn-outline" type="button">Meus cursos</button>
+    <button class="vn-btn vn-outline" type="button">Certificados</button>
+  </div>
+  <form class="vn-row">
+    <label class="vn-field">Mensagem<input class="vn-input" maxlength="500" placeholder="Escreva sua dúvida" required></label>
+    <button class="vn-btn">Enviar</button>
+  </form>
+</section>
+<script>
+const input = document.querySelector('input')
+const log = document.querySelector('#messages')
+function message(text, self) {
+  const item = document.createElement('p')
+  item.className = self ? 'vn-bubble vn-self' : 'vn-bubble'
+  item.textContent = text
+  log.append(item)
+}
+function send(text) {
+  if (!text.trim()) return
+  message(text, true)
+  message(/certificado/i.test(text) ? 'O certificado fica disponível após concluir todas as aulas.' : 'Abra Minha aprendizagem para acompanhar seu progresso.')
+  input.value = ''
+  input.focus()
+  input.scrollIntoView({block:'nearest'})
+}
+document.querySelector('form').onsubmit = event => { event.preventDefault(); send(input.value) }
+for (const button of document.querySelectorAll('.vn-outline')) button.onclick = () => send(button.textContent)
+</script>
+</main>
+</body></html>
